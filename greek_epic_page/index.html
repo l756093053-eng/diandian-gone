@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greek Epic Drive — Dual Video Interaction</title>
+
+<!-- Google font -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(ellipse at center, #0a0908 0%, #000000 100%);
+    color: #f3eac3;
+    font-family: 'Cinzel', serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Glowing border frame */
+  body::before {
+    content: "";
+    position: absolute;
+    top: 2%;
+    left: 2%;
+    width: 96%;
+    height: 96%;
+    border: 2px solid rgba(232, 198, 134, 0.5);
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(255, 215, 140, 0.2), inset 0 0 20px rgba(240, 210, 130, 0.05);
+    pointer-events: none;
+  }
+
+  #main-content {
+      text-align: center;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: #f5deb3;
+    text-shadow: 0 0 15px rgba(255, 230, 160, 0.6), 0 0 35px rgba(255, 220, 130, 0.4);
+  }
+
+  .controls {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+  }
+
+  button {
+    background: linear-gradient(145deg, #3b2e17 0%, #c9a54c 100%);
+    border: none;
+    color: #fff7e1;
+    padding: 14px 34px;
+    font-size: 1.2em;
+    font-family: 'Cinzel', serif;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.3s;
+  }
+  button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.7);
+  }
+
+  #video-container {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+  }
+
+  video {
+    width: 80%;
+    max-width: 800px;
+    border: 3px solid rgba(232, 198, 134, 0.6);
+    border-radius: 14px;
+    background: #000;
+    box-shadow: 0 0 40px rgba(255, 220, 130, 0.2);
+  }
+
+  .speed-control {
+    width: 60%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  label {
+    color: #e0d5a6;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: #f5e5b3;
+  }
+
+  #back-btn {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      z-index: 10;
+  }
+
+  /* floating gold dust particles */
+  .particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(255,215,140,0.9) 0%, rgba(255,215,140,0.1) 70%, transparent 100%);
+    border-radius: 50%;
+    opacity: 0.4;
+    pointer-events: none;
+    animation: float 12s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 0.5; }
+    50% { transform: translateY(-80px) scale(1.2); opacity: 0.8; }
+    100% { transform: translateY(0) scale(1); opacity: 0.4; }
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 8px;
+    font-size: 0.8em;
+    opacity: 0.4;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+  <div id="main-content">
+      <h1>🔥 The Eternal Strive 🔥</h1>
+      <div class="controls">
+        <button id="btn1">NEVER GIVE UP!</button>
+        <button id="btn2">JUST DO IT!</button>
+      </div>
+      <div class="hint">(Click a motto to see the video)</div>
+  </div>
+
+  <div id="video-container">
+      <button id="back-btn">返回</button>
+      <video id="video" preload="auto" muted loop></video>
+      <div class="speed-control">
+        <label for="speed">Playback Speed</label>
+        <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1">
+      </div>
+  </div>
+
+  <!-- floating decorative dust particles -->
+  <script>
+    for (let i = 0; i < 25; i++) {
+      const d = document.createElement('div');
+      d.className = 'particle';
+      d.style.width = d.style.height = Math.random() * 4 + 2 + 'px';
+      d.style.left = Math.random() * 100 + '%';
+      d.style.top = Math.random() * 100 + '%';
+      d.style.animationDelay = (Math.random() * 12) + 's';
+      document.body.appendChild(d);
+    }
+  </script>
+
+  <script>
+    const mainContent = document.getElementById('main-content');
+    const videoContainer = document.getElementById('video-container');
+    const video = document.getElementById('video');
+    const btn1 = document.getElementById('btn1');
+    const btn2 = document.getElementById('btn2');
+    const backBtn = document.getElementById('back-btn');
+    const speed = document.getElementById('speed');
+
+    // 🔹 替换为你的视频路径 🔹
+    const VIDEO_1 = "video1.mp4"; // for NEVER GIVE UP
+    const VIDEO_2 = "video2.mp4"; // for JUST DO IT
+
+    function playVideo(src) {
+      mainContent.style.display = 'none';
+      videoContainer.style.display = 'flex';
+      video.src = src;
+      video.playbackRate = parseFloat(speed.value);
+      video.play();
+    }
+
+    function goBack() {
+        video.pause();
+        video.src = "";
+        videoContainer.style.display = 'none';
+        mainContent.style.display = 'block';
+    }
+
+    btn1.addEventListener('click', () => playVideo(VIDEO_1));
+    btn2.addEventListener('click', () => playVideo(VIDEO_2));
+    backBtn.addEventListener('click', goBack);
+    speed.addEventListener('input', () => {
+      video.playbackRate = parseFloat(speed.value);
+    });
+  </script>
+</body>
+</html>
